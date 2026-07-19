@@ -1,0 +1,19 @@
+Topic: messages
+Partitions: 3
+Replication factor: 2
+
+# Команда создания топика (выполнялась внутри контейнера kafka1)
+kafka-topics.sh --create --topic messages --partitions 3 --replication-factor 2 --bootstrap-server kafka1:9092
+
+# Эквивалент с хоста (если bootstrap доступен как localhost:9092)
+kafka-topics.sh --create --topic messages --partitions 3 --replication-factor 2 --bootstrap-server localhost:9092
+
+# Подробная информация о топике
+# Команда:
+kafka-topics.sh --describe --topic messages --bootstrap-server kafka1:9092
+
+# Вывод:
+Topic: messages	TopicId: LSklFFZSTbuuhE7mwSDcJA	PartitionCount: 3	ReplicationFactor: 2	Configs: min.insync.replicas=2
+	Topic: messages	Partition: 0	Leader: 2	Replicas: 2,3	Isr: 2,3
+	Topic: messages	Partition: 1	Leader: 3	Replicas: 3,1	Isr: 3,1
+	Topic: messages	Partition: 2	Leader: 1	Replicas: 1,2	Isr: 1,2
