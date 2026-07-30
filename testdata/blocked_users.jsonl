@@ -1,0 +1,2 @@
+{"user_id":"alice","blocked_user_id":"bob","action":"block"}
+{"user_id":"carol","blocked_user_id":"dave","action":"block"}
